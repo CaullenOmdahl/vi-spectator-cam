@@ -26,12 +26,28 @@ Requires **[VISE](https://github.com/letilav0/VISE/releases/latest)** (`v1.x` / 
 |---|---|---|
 | Toggle Spectator Camera | **`F7`** *(configurable)* | **`LB + RB + R3`** |
 | Move Forward / Back / Strafe | **`W / S / A / D`** | **Left Stick** |
-| Look Around | **Hold `RMB` + Mouse** *(or toggle `require_rmb_to_look = false`)* | **Right Stick** |
+| Look Around | **Hold `RMB` + Mouse** *(or set `require_rmb_to_look = false`)* | **Right Stick** |
 | Ascend / Descend | **`E` / `Q`** (or `Space` / `Ctrl`) | **`RT` / `LT`** |
 | Boost Speed (`4x`) | **Hold `Shift`** | **Hold `RB`** |
 | Slow Speed (`0.25x`) | **Hold `Alt`** | **Hold `LB`** |
 | Step Base Speed Up / Down | **`]` / `[`** (or Numpad `+` / `-`) | **D-Pad Up / Down** |
 | VISE Menu Controls | `F4` → *Extensions & Custom Menus* → *Spectator Camera* | Same |
+
+## Peripheral Features & Roadmap
+
+See **[docs/peripheral-features.md](docs/peripheral-features.md)** for full details, configuration keys, and verified `1.0.2.1` VISE SDK / engine references covering:
+
+- **Shipped in `v0.1.0`:**
+  - **Streaming Focus Follow:** Keeps world geometry, interiors, and textures loaded around the flying camera (`STREAMING::SET_FOCUS_POS_AND_VEL` / `CLEAR_FOCUS`).
+  - **Protagonist Freeze & State Restore:** Automatically freezes the local ped while flying and restores state cleanly on exit or plugin unload.
+  - **VISE Menu Submenu (`vise-menu.asi`):** Adds toggle, `Reset Camera to Player`, and Slow/Normal/Fast/Turbo (`6 / 18 / 55 / 140 m/s`) presets under *Extensions & Custom Menus*.
+  - **Persistent Config (`vi-spectator-cam.ini`):** Auto-generated settings beside the `.asi`.
+- **Planned (documented with verified `1.0.2.1` SDK hooks in [docs/peripheral-features.md](docs/peripheral-features.md)):**
+  - **Teleport to Camera:** Warp player (or current vehicle) to camera position with `get_ground_z_and_normal` ground snap and optional `teleport_on_exit`.
+  - **FOV, Roll (Dutch Tilt) & Lens Controls:** Interactive zoom, horizon tilt, near/far clip, and motion-blur controls.
+  - **Clean Capture Mode:** HUD/minimap suppression, slow-motion (`set_slow_motion`), time/weather/PostFX helpers.
+  - **Entity / Ped Follow & Orbit:** Attach/point at targeted peds or vehicles with entity streaming focus (`SET_FOCUS_ENTITY`).
+  - **Bookmarks & Optional Camera Collision:** Saved `(pos, rot, fov)` camera slots for repeatable visual captures.
 
 ## Configuration (`vi-spectator-cam.ini`)
 
