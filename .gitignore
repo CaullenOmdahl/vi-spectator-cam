@@ -1,0 +1,11 @@
+build/
+dist/
+*.o
+*.obj
+*.pdb
+*.lib
+*.exp
+*.dll
+*.asi
+*.so
+CMakeUserPresets.json
